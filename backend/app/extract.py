@@ -55,7 +55,7 @@ def normalize(text):
     out = []
     parts = []
     for x in tokens + [""]:
-        if x in WORDS or (x.isdigit() and len(x) == 1):
+        if x in WORDS or (x.isdecimal() and len(x) == 1):
             parts.append(WORDS[x] if x in WORDS else int(x))
         else:
             if parts:
@@ -114,3 +114,60 @@ def flagged(text):
             re.IGNORECASE,
         )
     )
+
+
+# Only a worker-entered note can be a shorthand reading. A lone number in an
+# uploaded document or OCR output could be an unrelated serial or page number.
+_DEVICE = r"\bwm\s*[-:]?\s*\d{3,12}\b"
+_UNIT = r"(?:\bm\s*(?:³|3|\^ 3)\b|cubic meters?|units?|यूनिट)"
+_READING = r"(?:reading|display|रीडिंग|रिडिंग|रीडिग)"
+_PREVIOUS = r"(?:previous|last|pichli|पिछली|पुरानी)\s*(?:reading|रीडिंग)?\s*(?:[:=]|is|hai|है)?\s*\d+"
+
+
+def extract_note(text):
+    fields = extract(text)
+    n = normalize(text)
+    # Keep IDs, units and explicitly labelled previous readings out of the
+    # candidates, even when the user types a compact "WM1024 4580" pair.
+    devices = re.findall(_DEVICE, n)
+    body = re.sub(_DEVICE, " ", n)
+    body = re.sub(_PREVIOUS, " ", body)
+    body = re.sub(_UNIT, " ", body).strip().rstrip(".,").strip()
+    if devices:
+        body = body.removeprefix(",").strip()
+    numbers = re.findall(r"\d+", body)
+    correction = re.search(
+        r"\d+\s*,?\s*(?:nahi[n]?|no|नहीं|नही|sorry)\s*,?\s*\d+\b", body
+    )
+    if len(devices) > 1 or (
+        len(numbers) > 1 and not (correction and len(numbers) == 2)
+    ):
+        # A choice between readings is not a confirmation of the first value.
+        fields.pop("current_reading", None)
+        if len(devices) > 1:
+            fields.pop("meter_id", None)
+        return (
+            fields,
+            "Enter one meter ID and one whole reading. Edit this note to clarify.",
+        )
+    if correction or "previous_reading" in fields or "work_order_id" in fields:
+        return fields, ""
+    if (
+        re.search(r"\b(?:maybe|perhaps|shayad|nahi[n]?|not|शायद|नहीं)\b|\?", n)
+        and numbers
+    ):
+        fields.pop("current_reading", None)
+        return fields, "Confirm the reading on the meter, then edit this note."
+    if "current_reading" not in fields:
+        m = re.fullmatch(
+            rf"(?:{_READING}\s*(?:is|hai|है)?\s*[:=]?\s*)?(\d{{1,10}})"
+            rf"(?:\s+(?:ki\s+)?{_READING})?(?:\s+(?:hai|h|है))?",
+            body,
+        )
+        if m and (
+            len(m[1]) > 1
+            or any(c.isdecimal() for c in text)
+            or re.search(_READING, body)
+        ):
+            fields["current_reading"] = int(m[1])
+    return fields, ""

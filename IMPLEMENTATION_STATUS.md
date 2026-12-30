@@ -9,6 +9,6 @@ React interface and responsive routes built. Alembic upgrade and check passed fo
 ## Final verification
 
 - Built the client and native server with working local inference, optional provider adapters and versioned review workflow.
-- Repaired browser submission, scanned document quality handling and report layout. Final results are 22 backend tests and two Playwright tests passing. PostgreSQL 16 separately passed migrations and API persistence.
+- Repaired browser submission, scanned document quality handling and report layout. Added numeric note recognition, saved values and step-by-step prompts. All 41 backend tests and four Playwright tests passed. PostgreSQL 16 separately passed migrations and API persistence.
 - Built Docker images with the Cloud CA supplied at build time. Local Docker VFS could not allocate the runtime layer. Native preview verified. See TEST_RESULTS.md for the full acceptance record.
 - Evaluation recorded model failures. Spoken Indian-language accuracy, real camera use, production providers, cloud rollout and the official organizer pack remain open. See LIMITATIONS.md and REQUIREMENTS.md.

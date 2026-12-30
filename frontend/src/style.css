@@ -1182,3 +1182,123 @@ progress::-webkit-progress-value {
 .dark .stepgrid article:nth-child(n + 2) small {
   color: var(--sub);
 }
+
+.next-step,
+.receipts {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.step-count {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--sub);
+}
+.step-count progress {
+  width: 38%;
+  margin: 0;
+}
+.receipts {
+  gap: 6px;
+}
+.receipts button {
+  justify-content: flex-start;
+  padding: 9px 11px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  text-align: left;
+  border-color: var(--line);
+  gap: 8px;
+}
+.receipts button strong {
+  font-size: 15px;
+  margin-left: 3px;
+}
+.receipts svg,
+.receipts small,
+.receipts .edit {
+  color: var(--accent);
+}
+.receipts .edit {
+  margin-left: auto;
+}
+.next-step .prompt {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  line-height: 1.5;
+}
+.prompt strong {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: inherit;
+}
+.prompt small {
+  font-size: 13px;
+  font-weight: 510;
+}
+.next-step .guide,
+.next-step .warning {
+  align-items: flex-start;
+  margin: 0;
+}
+.next-step img {
+  width: 27px;
+  flex-shrink: 0;
+}
+.composer {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  height: 58px;
+  font-size: 16px;
+}
+.composer button {
+  flex-shrink: 0;
+  padding-inline: 14px;
+  max-width: 42%;
+}
+.composer button:disabled {
+  opacity: 0.7;
+}
+.note-copy {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.photo-next .drop {
+  order: -2;
+  border-color: var(--accent);
+  background: var(--wash);
+}
+.photo-next .samples {
+  order: -1;
+}
+@media (max-width: 740px) {
+  .receipts button {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .next-step .guide,
+  .next-step .warning {
+    gap: 7px;
+    padding: 12px;
+  }
+  .next-step img {
+    width: 23px;
+  }
+  .composer button {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  .composer button svg {
+    width: 16px;
+  }
+}

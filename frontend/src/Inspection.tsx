@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -28,6 +28,7 @@ import {
   pretty,
   useStatus,
 } from "./core";
+import { guidance } from "./Guidance";
 import { Recorder } from "./Recorder";
 import { Explorer, type Source } from "./Explorer";
 
@@ -39,6 +40,7 @@ type Check = {
   explanation: string;
 };
 export default function Inspection() {
+  const guide = useRef<HTMLDivElement>(null);
   const { id } = useParams(),
     path = "/inspections/" + id,
     status = useStatus();
@@ -62,7 +64,36 @@ export default function Inspection() {
   const item = evidence.find((x) => x.id === modal);
   const checklist: { label: string; done: boolean }[] = d.checklist;
   const done = checklist.filter((x) => x.done).length;
-  const prompt = lang === "hi" ? d.prompt_hi : d.prompt;
+  const {
+    tr,
+    fields,
+    photo,
+    instruction,
+    hint,
+    example,
+    problem,
+    attention,
+    missed,
+  } = guidance(d, lang);
+  const prompt = editable
+    ? instruction
+    : lang === "hi"
+      ? d.prompt_hi
+      : d.prompt;
+  const saved = tr("Saved", "Save ho gaya", "सेव हुआ");
+  const saving = tr(
+    "Saving note…",
+    "Note save ho raha hai…",
+    "नोट सेव हो रहा है…",
+  );
+  const issueTarget = problem ?? missed;
+  function revealGuide() {
+    requestAnimationFrame(() => {
+      const box = guide.current?.getBoundingClientRect();
+      if (box && (box.top < 0 || box.bottom > window.innerHeight - 88))
+        guide.current?.scrollIntoView({ block: "center" });
+    });
+  }
   async function act(url: string, payload: unknown = {}, message = "Saving…") {
     if (busy) return;
     wait(message);
@@ -73,11 +104,14 @@ export default function Inspection() {
       client.invalidateQueries({ queryKey: ["/tasks"] });
       open("");
       reply("");
-      set("");
+      if (url.endsWith("/observations") && !modal) set("");
+      if (!url.includes("/upload/audio")) revealGuide();
       const last = result.evidence.at(-1);
       if (url.includes("/upload/audio")) open(last.id);
-      notify("Saved");
-      setTimeout(() => notify(""), 2000);
+      if (!url.endsWith("/observations")) {
+        notify(saved);
+        setTimeout(() => notify(""), 2000);
+      }
     } catch (e) {
       show((e as Error).message);
     } finally {
@@ -85,7 +119,22 @@ export default function Inspection() {
     }
   }
   function note(value: string, replaces = "") {
-    act(path + "/observations", { text: value, replaces });
+    const same = active.find(
+      (e) => e.kind === "note" && e.text === value.trim(),
+    );
+    if (!replaces && same) {
+      set("");
+      open(same.id);
+      show(
+        tr(
+          "Already saved. Edit the existing note here.",
+          "Ye note pehle hi save hai. Yahan edit karein.",
+          "यह नोट पहले से सेव है। यहाँ बदलाव करें।",
+        ),
+      );
+      return;
+    }
+    act(path + "/observations", { text: value, replaces }, saving);
   }
   function upload(file: File, kind: string, replaces = "") {
     const form = new FormData();
@@ -112,7 +161,11 @@ export default function Inspection() {
     camera = false,
   ) {
     return (
-      <label className="button file">
+      <label
+        className={
+          "button file" + (photo && kind === "image" ? " primary" : "")
+        }
+      >
         <Icon />
         {title}
         <input
@@ -245,7 +298,7 @@ export default function Inspection() {
           </details>
           <div className="panel stack">
             {downloads}
-            {controls}
+            {!d.valid && controls}
             <button onClick={() => open("Audit timeline")}>
               Audit timeline
             </button>
@@ -262,43 +315,109 @@ export default function Inspection() {
                 Reviewer · {c.text}
               </div>
             ))}
-            {active
-              .filter((e) => e.kind === "note" || e.kind === "audio")
-              .map((e) => (
-                <button
-                  key={e.id}
-                  onClick={() => open(e.id)}
-                  className="bubble"
-                >
-                  {e.text || "Audio recording"}
-                  {e.kind === "audio"
-                    ? " · Review transcript"
-                    : " · Edit / inspect"}
-                </button>
-              ))}
-            <div className="guide row">
-              <img src="/drishti.svg" width="30" alt="Drishti AI" />
-              <div aria-live="polite">
-                {locked
-                  ? d.state === "REVIEWED"
-                    ? "Documentation reviewed."
-                    : d.state === "ESCALATED"
-                      ? d.prompt
-                      : "Submitted for expert review."
-                  : prompt}
+            <div
+              className="next-step"
+              ref={guide}
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {editable && (
+                <>
+                  <div className="step-count row between">
+                    <span>
+                      {done} / {checklist.length}{" "}
+                      {tr("steps complete", "steps poore", "चरण पूरे")}
+                    </span>
+                    <progress
+                      value={done}
+                      max={checklist.length}
+                      aria-label="Inspection progress"
+                    />
+                  </div>
+                  {fields.length > 0 && (
+                    <div className="receipts">
+                      {fields.map((f) => (
+                        <button key={f.key + f.id} onClick={() => open(f.id)}>
+                          <CheckCircle2 />
+                          <span>
+                            {f.label} <strong>{f.value}</strong>
+                          </span>
+                          <small>{saved}</small>
+                          <span className="edit">
+                            {tr("Edit", "Edit", "बदलें")}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {missed && (
+                    <div className="warning">
+                      {tr(
+                        `Note saved. I couldn’t identify a meter ID or reading. Try “${d.order.meter_id}” or “4580”.`,
+                        `Note save hua, lekin meter ID ya reading samajh nahi aayi. “${d.order.meter_id}” ya “4580” jaise likhein.`,
+                        `नोट सेव हुआ, लेकिन मीटर आईडी या रीडिंग समझ नहीं आई। “${d.order.meter_id}” या “4580” जैसे लिखें।`,
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+              <div
+                className={
+                  (attention && editable ? "warning" : "guide") + " row"
+                }
+              >
+                <img src="/drishti.svg" width="30" alt="Drishti AI" />
+                <div className="prompt">
+                  {editable && (
+                    <strong>
+                      {attention
+                        ? tr("Needs attention", "Check karein", "जाँच करें")
+                        : tr("Next step", "Agla step", "अगला कदम")}
+                    </strong>
+                  )}
+                  <div>
+                    {locked
+                      ? d.state === "REVIEWED"
+                        ? "Documentation reviewed."
+                        : d.state === "ESCALATED"
+                          ? d.prompt
+                          : "Submitted for expert review."
+                      : prompt}
+                  </div>
+                  {editable && example && <small>{example}</small>}
+                </div>
+                {"speechSynthesis" in window && !locked && (
+                  <button
+                    aria-label="Read guidance aloud"
+                    className="ghost icon"
+                    onClick={() => {
+                      const t = new SpeechSynthesisUtterance(prompt);
+                      t.lang = lang === "hi" ? "hi-IN" : "en-IN";
+                      speechSynthesis.speak(t);
+                    }}
+                  >
+                    <Volume2 />
+                  </button>
+                )}
               </div>
-              {"speechSynthesis" in window && !locked && (
-                <button
-                  aria-label="Read guidance aloud"
-                  className="ghost icon"
-                  onClick={() => {
-                    const t = new SpeechSynthesisUtterance(prompt);
-                    t.lang = lang === "hi" ? "hi-IN" : "en-IN";
-                    speechSynthesis.speak(t);
-                  }}
-                >
-                  <Volume2 />
+              {editable && issueTarget && (
+                <button onClick={() => open(issueTarget.id)}>
+                  {issueTarget.kind === "note"
+                    ? tr("Edit note", "Note edit karein", "नोट बदलें")
+                    : issueTarget.kind === "audio"
+                      ? "Review transcript"
+                      : "Check or replace file"}{" "}
+                  <ChevronRight />
                 </button>
+              )}
+              {editable && d.valid && (
+                <>
+                  <button onClick={() => open("Report preview")}>
+                    <FileText />
+                    {tr("View dossier", "Report dekhein", "रिपोर्ट देखें")}
+                  </button>
+                  {controls}
+                </>
               )}
             </div>
             {d.issues.slice(1).map((s: string, i: number) => (
@@ -335,60 +454,86 @@ export default function Inspection() {
             ))}
             {editable && (
               <>
-                <div className="row">
-                  <textarea
-                    aria-label="Field observation"
-                    placeholder="Speak or type your observation…"
-                    value={text}
-                    onChange={(e) => set(e.target.value)}
-                  />
-                  <button
-                    className="primary icon"
-                    aria-label="Send observation"
-                    disabled={!text.trim() || !!busy}
-                    onClick={() => note(text)}
-                  >
-                    <Send />
-                  </button>
-                </div>
-                <div className="capture">
-                  <Recorder send={(f) => upload(f, "audio")} />
-                  {picker("image", "Camera", Camera, "image/*", true)}
-                </div>
                 <div
-                  className="drop"
-                  onDragOver={(v) => v.preventDefault()}
-                  onDrop={(v) => {
-                    v.preventDefault();
-                    const f = v.dataTransfer.files[0];
-                    if (f)
-                      upload(
-                        f,
-                        f.type.startsWith("audio")
-                          ? "audio"
-                          : f.type === "application/pdf"
-                            ? "document"
-                            : "image",
-                      );
-                  }}
+                  className={
+                    "entry-actions stack" + (photo ? " photo-next" : "")
+                  }
                 >
-                  <small>Drop a file here or select evidence</small>
-                  <div className="row wrapline">
-                    {picker("image", "Photo", Image, "image/png,image/jpeg")}
-                    {picker("audio", "Audio", AudioLines, "audio/*")}
-                    {picker(
-                      "document",
-                      "Document",
-                      Paperclip,
-                      ".png,.jpg,.jpeg,.pdf",
-                    )}
+                  <div className="composer">
+                    <textarea
+                      aria-label="Field observation"
+                      placeholder={hint}
+                      value={text}
+                      maxLength={2500}
+                      disabled={!!busy}
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === "Enter" &&
+                          !e.shiftKey &&
+                          !e.nativeEvent.isComposing
+                        ) {
+                          e.preventDefault();
+                          if (text.trim() && !busy) note(text);
+                        }
+                      }}
+                      onChange={(e) => set(e.target.value)}
+                    />
+                    <button
+                      className="primary"
+                      aria-label="Send observation"
+                      disabled={!text.trim() || !!busy}
+                      onClick={() => note(text)}
+                    >
+                      {busy === saving ? (
+                        <LoaderCircle className="spin" />
+                      ) : (
+                        <Send />
+                      )}
+                      {busy === saving ? saving : tr("Send", "Bhejein", "भेजें")}
+                    </button>
                   </div>
+                  <div className="capture">
+                    <Recorder send={(f) => upload(f, "audio")} />
+                    {picker("image", "Camera", Camera, "image/*", true)}
+                  </div>
+                  <div
+                    className="drop"
+                    onDragOver={(v) => v.preventDefault()}
+                    onDrop={(v) => {
+                      v.preventDefault();
+                      const f = v.dataTransfer.files[0];
+                      if (f)
+                        upload(
+                          f,
+                          f.type.startsWith("audio")
+                            ? "audio"
+                            : f.type === "application/pdf"
+                              ? "document"
+                              : "image",
+                        );
+                    }}
+                  >
+                    <small>Drop a file here or select evidence</small>
+                    <div className="row wrapline">
+                      {picker("image", "Photo", Image, "image/png,image/jpeg")}
+                      {picker("audio", "Audio", AudioLines, "audio/*")}
+                      {picker(
+                        "document",
+                        "Document",
+                        Paperclip,
+                        ".png,.jpg,.jpeg,.pdf",
+                      )}
+                    </div>
+                  </div>
+                  {status.demo && (
+                    <button
+                      className="samples"
+                      onClick={() => open("Sample evidence")}
+                    >
+                      Use sample evidence <ChevronRight />
+                    </button>
+                  )}
                 </div>
-                {status.demo && (
-                  <button onClick={() => open("Sample evidence")}>
-                    Use sample evidence <ChevronRight />
-                  </button>
-                )}
               </>
             )}
             {!worker && locked && d.state !== "REVIEWED" && (

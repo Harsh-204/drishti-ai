@@ -35,8 +35,8 @@ Open [the native app](http://localhost:8100), [OpenAPI](http://localhost:8100/do
 ## Try it in three minutes
 
 1. Select **Try sample task**. On first use this starts WO-1024. Subsequent sessions start a separate fictional inspection. Use **Sign in → Continue as demo worker** to resume from the dashboard. Demo roles share data. Use fictional material only.
-2. Open **Use sample evidence**, insert the Hinglish note and press Send. Or record your voice, then check and confirm the transcript. The expected ID is WM1024 and the current reading is 4580.
-3. Upload **Clear display** from sample evidence. The prior reading is 4450. Consumption becomes 130 m³ only after all checks pass. Try the blurred or conflicting versions on a fresh sample. Open a source to correct a note or replace a photo.
+2. Type `4580` and press **Bhejein** or Enter. Check the saved reading and the **Agla step** prompt, then send `WM1024` for this sample. You can also send both together as `WM1024 4580`, or record and confirm a voice transcript. If a reading was saved as plain text in an older session, open the note and select **Save correction** to process it again.
+3. Choose **Use sample evidence → Clear display**. The prior reading is 4450. Consumption becomes 130 m³ only after all checks pass. Try the blurred or conflicting versions on a fresh sample. Open a source to correct a note or replace a photo.
 4. Preview the report, download PDF or JSON and submit. Alternatively, escalate an unresolved case. Sign out and use **Reviewer access → Continue as demo reviewer**. Select the case and enter feedback before returning or completing it.
 
 [Three-minute script and 12 scenarios](DEMO_SCRIPT.md) · [Sample dossier](docs/Drishti-AI-sample.pdf) · [Screenshots](docs)

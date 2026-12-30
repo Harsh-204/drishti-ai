@@ -9,7 +9,7 @@ import pytesseract
 from PIL import Image, ImageOps
 
 from . import providers as io
-from .extract import extract, flagged, normalize
+from .extract import extract, extract_note, flagged, normalize
 from .settings import cfg
 from .workflow import now, uid
 
@@ -171,7 +171,10 @@ def evidence(kind, name, data, language="auto", cloud=False):
             except (RuntimeError, OSError):
                 m["error"] = "OCR unavailable. Retry or request review."
         m["file"] = io.save(data)
-    fields = extract(text)
+    if kind == "note":
+        fields, m["error"] = extract_note(text)
+    else:
+        fields = extract(text)
     if (
         kind == "image"
         and not fields

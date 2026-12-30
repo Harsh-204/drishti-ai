@@ -6,10 +6,10 @@
 
 | Check | Result |
 |---|---|
-| Backend · Python 3.12, uv run python -m pytest -q | 22 passed, 16.56 s in final run. Includes explicit speech and provider contract mocks, plus actual OpenCV, Tesseract, PDF OCR and SQL persistence |
+| Backend · Python 3.12, uv run python -m pytest -q | 41 passed in 25.58 s. Includes explicit speech and provider contract mocks, plus actual OpenCV, Tesseract, PDF OCR and SQL persistence |
 | Ruff and ESLint | Passed |
 | TypeScript and Vite production build | Passed. Entry chunk about 586 kB before compression, with a Vite size warning |
-| npm test · Playwright on Chromium | 2 passed in 56.4 s on final run. Full workflow and recording controls with synthetic microphone, provider disabled in browser tests |
+| npm test · Playwright on Chromium | 4 passed in 1.3 min. Typed readings, reload, corrections, Hindi guidance, photo matching, full review workflow and synthetic microphone controls. Speech provider disabled in browser tests. |
 | Responsive review | 390×844, 768×1024, 1366×768 and 1920×1080. Inspected screenshots, asserted no horizontal overflow. Main browser workflow reported no console errors, page exceptions or failed HTTP responses |
 | SQLite | Fresh Alembic upgrade and schema check passed. API tests cover seeding and persistence |
 | PostgreSQL | Separate local PostgreSQL 16 smoke test passed. Alembic upgrade and schema comparison, seeded login, new demo, write and read through the API. No managed service was provisioned |
@@ -54,7 +54,7 @@ PASS denotes tested or directly inspected behavior within the stated scope. FAIL
 | PDF and JSON downloads | PASS | Browser exports and sample artifacts |
 | Reviewer feedback | PASS | Comments, return and completion |
 | Evaluation harness | PASS | JSON, CSV and benchmark report |
-| Automated tests | PASS | 22 backend and 2 browser tests |
+| Automated tests | PASS | 41 backend and 4 browser tests |
 | Mobile layout | PASS | Emulated phone navigation and screenshots |
 | Browser console | PASS | No known critical errors in tested workflow |
 | No canned AI results | PASS | Code review and real inference on generated data |

@@ -313,3 +313,65 @@ def test_production_demo_disabled(c, monkeypatch):
     c.post(p + "/logout")
     assert c.post(p + "/login", json={"id": "worker"}).status_code == 401
     assert c.post(p + "/login", json={"id": "reviewer"}).status_code == 401
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "4580",
+        "४५८०",
+        "4580 hai",
+        "4580 m³",
+        "4580 reading hai",
+        "four five eight zero",
+        "मीटर रीडिंग ४५८० है",
+    ],
+)
+def test_short_reading(c, value):
+    d = post(c, value)
+    assert d["values"]["current_reading"] == 4580
+    assert d["evidence"][0]["text"] == value
+    assert [step["done"] for step in d["checklist"]] == [False, True, False, False]
+    assert "meter ID" in d["prompt"]
+    assert not d["valid"]
+    assert not extract("4580")  # No implicit readings from unlabelled OCR.
+
+
+def test_text_turns_and_photo(c):
+    post(c, "4580")
+    d = post(c, "WM1024")
+    assert [step["done"] for step in d["checklist"]] == [True, True, False, False]
+    assert "photo" in d["prompt"]
+    assert c.get(case).json()["values"]["current_reading"] == 4580
+    assert file(c, "clear.png").json()["calculations"] == {"Consumption": "130 m³"}
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        "WM1024",
+        "Previous reading 4580",
+        "-4580",
+        "4580.5",
+        ".5",
+        "4580 or 4850",
+        "reading 4580 ya 4850",
+        "maybe reading 4580",
+        "hello",
+        "reading for 580",
+    ],
+)
+def test_not_an_unambiguous_reading(c, value):
+    d = post(c, value)
+    assert not d["checklist"][1]["done"]
+    assert "current_reading" not in d["values"]
+
+
+def test_ambiguous_edit_and_conflicting_note(c):
+    d = post(c, "reading 4580 or 4850")
+    assert d["issues"]
+    d = post(c, "WM1024 4580", d["evidence"][0]["id"])
+    assert not d["issues"] and d["values"]["current_reading"] == 4580
+    d = post(c, "4850")
+    assert d["conflicts"][0]["status"] == "open"
+    assert "current_reading" not in d["values"]
