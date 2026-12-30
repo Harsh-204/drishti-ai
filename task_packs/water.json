@@ -1,0 +1,17 @@
+{
+ "id":"water_meter_verification","version":"1.0","name":"Smart water meter field verification",
+ "description":"Match the device ID and reading against the work order and a clear display photo. Use whole units.",
+ "fields":{"meter_id":"id","current_reading":"integer","previous_reading":"integer","unit":"text","work_order_id":"text","instructions":"text","required_evidence":"text","assigned_task":"text"},
+ "required_fields":["meter_id","current_reading","previous_reading"],
+ "checklist":[
+  {"label":"Record the meter ID","source":"note","fields":["meter_id"]},
+  {"label":"Record the current reading","source":"note","fields":["current_reading"]},
+  {"label":"Photograph the identifier","source":"image","fields":["meter_id"]},
+  {"label":"Photograph the display","source":"image","fields":["current_reading"]}
+ ],
+ "rules":[{"id":"R001","description":"Current reading must be at least the previous reading","operator":"gte","left":"current_reading","right":"previous_reading"}],
+ "calculations":[{"name":"Consumption","left":"current_reading","right":"previous_reading","unit":"m³"}],
+ "escalate":["safety","safe","medical","legal","financial","certify","engineering","electrical","structural","feasibility","सुरक्षित","सुरक्षा","सर्टिफिकेट","surakshit"],
+ "prompts":{"en":["Speak or type the meter ID on the device.","What is the current display reading?","Add a clear photo of the meter ID and display. One photo can cover both.","Upload a clear photo showing the reading."],"hi":["मीटर आईडी बोलें या लिखें।","अभी मीटर की रीडिंग क्या है?","मीटर की आईडी और डिस्प्ले की साफ़ फ़ोटो डालें।","रीडिंग की साफ़ फ़ोटो डालें।"]},
+ "report_title":"Meter verification dossier"
+}

@@ -1,0 +1,980 @@
+{
+  "brand": "Drishti AI",
+  "tagline": "See. Verify. Resolve.",
+  "report_id": "DR-babaaf64febe4539",
+  "id": "WO-1024",
+  "pack": {
+    "id": "water_meter_verification",
+    "version": "1.0",
+    "name": "Smart water meter field verification",
+    "description": "Match the device ID and reading against the work order and a clear display photo. Use whole units.",
+    "fields": {
+      "meter_id": "id",
+      "current_reading": "integer",
+      "previous_reading": "integer",
+      "unit": "text",
+      "work_order_id": "text",
+      "instructions": "text",
+      "required_evidence": "text",
+      "assigned_task": "text"
+    },
+    "required_fields": [
+      "meter_id",
+      "current_reading",
+      "previous_reading"
+    ],
+    "checklist": [
+      {
+        "label": "Record the meter ID",
+        "source": "note",
+        "fields": [
+          "meter_id"
+        ]
+      },
+      {
+        "label": "Record the current reading",
+        "source": "note",
+        "fields": [
+          "current_reading"
+        ]
+      },
+      {
+        "label": "Photograph the identifier",
+        "source": "image",
+        "fields": [
+          "meter_id"
+        ]
+      },
+      {
+        "label": "Photograph the display",
+        "source": "image",
+        "fields": [
+          "current_reading"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "id": "R001",
+        "description": "Current reading must be at least the previous reading",
+        "operator": "gte",
+        "left": "current_reading",
+        "right": "previous_reading"
+      }
+    ],
+    "calculations": [
+      {
+        "name": "Consumption",
+        "left": "current_reading",
+        "right": "previous_reading",
+        "unit": "m³"
+      }
+    ],
+    "escalate": [
+      "safety",
+      "safe",
+      "medical",
+      "legal",
+      "financial",
+      "certify",
+      "engineering",
+      "electrical",
+      "structural",
+      "feasibility",
+      "सुरक्षित",
+      "सुरक्षा",
+      "सर्टिफिकेट",
+      "surakshit"
+    ],
+    "prompts": {
+      "en": [
+        "Speak or type the meter ID on the device.",
+        "What is the current display reading?",
+        "Add a clear photo of the meter ID and display. One photo can cover both.",
+        "Upload a clear photo showing the reading."
+      ],
+      "hi": [
+        "मीटर आईडी बोलें या लिखें।",
+        "अभी मीटर की रीडिंग क्या है?",
+        "मीटर की आईडी और डिस्प्ले की साफ़ फ़ोटो डालें।",
+        "रीडिंग की साफ़ फ़ोटो डालें।"
+      ]
+    },
+    "report_title": "Meter verification dossier"
+  },
+  "worker": {
+    "name": "Aarav Singh",
+    "role": "worker",
+    "id": "worker"
+  },
+  "reviewer": {
+    "name": "Meera Rao",
+    "role": "reviewer",
+    "id": "reviewer"
+  },
+  "order": {
+    "location": "Lotus Heights, Pune",
+    "meter_id": "WM1024",
+    "previous_reading": 4450,
+    "work_order_id": "WO-1024",
+    "fictional": true
+  },
+  "started": "2026-12-30T04:21:14.469784+00:00",
+  "audit": [
+    {
+      "time": "2026-12-30T04:21:14.469810+00:00",
+      "actor": "worker",
+      "action": "TASK_STARTED",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:14.469974+00:00",
+      "actor": "Drishti AI",
+      "action": "VALIDATING",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:14.470147+00:00",
+      "actor": "Drishti AI",
+      "action": "COLLECTING_OBSERVATIONS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:15.885383+00:00",
+      "actor": "worker",
+      "action": "Evidence recorded",
+      "detail": "1f3a86ba2d9b462e"
+    },
+    {
+      "time": "2026-12-30T04:21:15.885832+00:00",
+      "actor": "Drishti AI",
+      "action": "VALIDATING",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:15.886087+00:00",
+      "actor": "Drishti AI",
+      "action": "COLLECTING_EVIDENCE",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:17.737750+00:00",
+      "actor": "Drishti AI",
+      "action": "PROCESSING_EVIDENCE",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:18.008809+00:00",
+      "actor": "worker",
+      "action": "Evidence recorded",
+      "detail": "cf072cb0d5714422"
+    },
+    {
+      "time": "2026-12-30T04:21:18.008954+00:00",
+      "actor": "Drishti AI",
+      "action": "VALIDATING",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:18.009494+00:00",
+      "actor": "Drishti AI",
+      "action": "CLARIFICATION_REQUIRED",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:18.575770+00:00",
+      "actor": "Drishti AI",
+      "action": "PROCESSING_EVIDENCE",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:19.318847+00:00",
+      "actor": "worker",
+      "action": "Evidence recorded",
+      "detail": "1d7d8e6b9eaf4d62 replaces cf072cb0d5714422"
+    },
+    {
+      "time": "2026-12-30T04:21:19.318951+00:00",
+      "actor": "Drishti AI",
+      "action": "VALIDATING",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:19.319039+00:00",
+      "actor": "Drishti AI",
+      "action": "CLARIFICATION_REQUIRED",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:20.726870+00:00",
+      "actor": "worker",
+      "action": "Evidence recorded",
+      "detail": "f90d1109a5d14309 replaces 1f3a86ba2d9b462e"
+    },
+    {
+      "time": "2026-12-30T04:21:20.726979+00:00",
+      "actor": "Drishti AI",
+      "action": "VALIDATING",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:20.727938+00:00",
+      "actor": "Drishti AI",
+      "action": "READY_FOR_REVIEW",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:20.874799+00:00",
+      "actor": "Drishti AI",
+      "action": "PROCESSING_EVIDENCE",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:20.905682+00:00",
+      "actor": "worker",
+      "action": "Evidence recorded",
+      "detail": "c8be175290f64c63"
+    },
+    {
+      "time": "2026-12-30T04:21:20.905805+00:00",
+      "actor": "Drishti AI",
+      "action": "VALIDATING",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-30T04:21:20.905925+00:00",
+      "actor": "Drishti AI",
+      "action": "READY_FOR_REVIEW",
+      "detail": ""
+    }
+  ],
+  "evidence": [
+    {
+      "id": "1f3a86ba2d9b462e",
+      "time": "2026-12-30T04:21:15.880146+00:00",
+      "name": "Field note",
+      "kind": "note",
+      "confirmed": true,
+      "boxes": [],
+      "cost": 0,
+      "provider": "Drishti AI",
+      "model": "rules-1",
+      "confidence": "Worker entry",
+      "error": "",
+      "digest": "456ce224685929b663b44de52ebd54815f4e6ac5cec56cfc46872bd8b5465237",
+      "mime": "text/plain",
+      "text": "Meter number WM ek zero do chaar hai aur reading four five eight zero hai.",
+      "fields": {
+        "meter_id": "WM1024",
+        "current_reading": 4580
+      },
+      "normalized": "meter number wm 1024 hai aur reading 4580 hai .",
+      "latency": 5.2,
+      "observations": [
+        {
+          "id": "70f5c2a722434d67",
+          "inspection": "WO-1024",
+          "evidence": "1f3a86ba2d9b462e",
+          "field": "meter_id",
+          "value": "WM1024",
+          "method": "Drishti AI",
+          "version": "rules-1",
+          "time": "2026-12-30T04:21:15.880146+00:00",
+          "confidence": "Worker entry",
+          "confirmed": true,
+          "pages": []
+        },
+        {
+          "id": "4d6a8a45c5064258",
+          "inspection": "WO-1024",
+          "evidence": "1f3a86ba2d9b462e",
+          "field": "current_reading",
+          "value": 4580,
+          "method": "Drishti AI",
+          "version": "rules-1",
+          "time": "2026-12-30T04:21:15.880146+00:00",
+          "confidence": "Worker entry",
+          "confirmed": true,
+          "pages": []
+        }
+      ],
+      "replaced_by": "f90d1109a5d14309"
+    },
+    {
+      "id": "cf072cb0d5714422",
+      "time": "2026-12-30T04:21:17.737864+00:00",
+      "name": "blur.png",
+      "kind": "image",
+      "confirmed": true,
+      "boxes": [],
+      "cost": 0,
+      "provider": "Tesseract",
+      "model": "5.5.0",
+      "confidence": "Unknown",
+      "error": "Photo is blurred. Retake or replace it.",
+      "digest": "0bf5d68fa942083d2915af70df29d6b1a5452c0d42f6cd21e5b47229e057c0df",
+      "mime": "image/png",
+      "quality": {
+        "focus": 1.0,
+        "brightness": 209.0,
+        "contrast": 46.2,
+        "width": 1080,
+        "height": 640,
+        "warnings": [
+          "blurred"
+        ]
+      },
+      "file": "22cc2cd3d7ee433d",
+      "text": "",
+      "fields": {},
+      "normalized": "",
+      "latency": 270.3,
+      "observations": [],
+      "replaced_by": "1d7d8e6b9eaf4d62"
+    },
+    {
+      "id": "1d7d8e6b9eaf4d62",
+      "time": "2026-12-30T04:21:18.575881+00:00",
+      "name": "conflict.png",
+      "kind": "image",
+      "confirmed": true,
+      "boxes": [
+        {
+          "text": "WATER",
+          "page": 1,
+          "score": 96.0,
+          "rect": [
+            0.1609375,
+            0.09259259259259259,
+            0.053125,
+            0.12777777777777777
+          ]
+        },
+        {
+          "text": "METER",
+          "page": 1,
+          "score": 96.0,
+          "rect": [
+            0.1609375,
+            0.24814814814814815,
+            0.053125,
+            0.1259259259259259
+          ]
+        },
+        {
+          "text": "Meter",
+          "page": 1,
+          "score": 96.0,
+          "rect": [
+            0.3265625,
+            0.09537037037037037,
+            0.08125,
+            0.18981481481481483
+          ]
+        },
+        {
+          "text": "ID:",
+          "page": 1,
+          "score": 93.0,
+          "rect": [
+            0.3265625,
+            0.3333333333333333,
+            0.0796875,
+            0.09444444444444444
+          ]
+        },
+        {
+          "text": "WM1024",
+          "page": 1,
+          "score": 89.0,
+          "rect": [
+            0.325,
+            0.4824074074074074,
+            0.0828125,
+            0.23148148148148148
+          ]
+        },
+        {
+          "text": "Reading:",
+          "page": 1,
+          "score": 96.0,
+          "rect": [
+            0.55,
+            0.10277777777777777,
+            0.1328125,
+            0.3675925925925926
+          ]
+        },
+        {
+          "text": "4850",
+          "page": 1,
+          "score": 96.0,
+          "rect": [
+            0.553125,
+            0.5425925925925926,
+            0.103125,
+            0.18703703703703703
+          ]
+        }
+      ],
+      "cost": 0,
+      "provider": "Tesseract",
+      "model": "5.5.0",
+      "confidence": "Lowest numeric OCR score 89 / 100 (uncalibrated)",
+      "error": "",
+      "digest": "fbda2cc0566f339a9ea6e95e7361071a8b0c225febe1985c335d4aee053840aa",
+      "mime": "image/png",
+      "quality": {
+        "focus": 1629.2,
+        "brightness": 208.8,
+        "contrast": 75.6,
+        "width": 1080,
+        "height": 640,
+        "warnings": []
+      },
+      "processed": "9cb614c1eeb04721",
+      "file": "3b9f3ef0b57b48f3",
+      "text": "WATER METER\nMeter ID: WM1024\nReading: 4850",
+      "fields": {
+        "meter_id": "WM1024",
+        "current_reading": 4850
+      },
+      "normalized": "water meter meter id : wm 1024 reading : 4850",
+      "latency": 741.3,
+      "replaces": "cf072cb0d5714422",
+      "observations": [
+        {
+          "id": "89e93fe18d924154",
+          "inspection": "WO-1024",
+          "evidence": "1d7d8e6b9eaf4d62",
+          "field": "meter_id",
+          "value": "WM1024",
+          "method": "Tesseract",
+          "version": "5.5.0",
+          "time": "2026-12-30T04:21:18.575881+00:00",
+          "confidence": "Lowest numeric OCR score 89 / 100 (uncalibrated)",
+          "confirmed": true,
+          "pages": []
+        },
+        {
+          "id": "538cf62e76ec4871",
+          "inspection": "WO-1024",
+          "evidence": "1d7d8e6b9eaf4d62",
+          "field": "current_reading",
+          "value": 4850,
+          "method": "Tesseract",
+          "version": "5.5.0",
+          "time": "2026-12-30T04:21:18.575881+00:00",
+          "confidence": "Lowest numeric OCR score 89 / 100 (uncalibrated)",
+          "confirmed": true,
+          "pages": []
+        }
+      ]
+    },
+    {
+      "id": "f90d1109a5d14309",
+      "time": "2026-12-30T04:21:20.726623+00:00",
+      "name": "Field note",
+      "kind": "note",
+      "confirmed": true,
+      "boxes": [],
+      "cost": 0,
+      "provider": "Drishti AI",
+      "model": "rules-1",
+      "confidence": "Worker entry",
+      "error": "",
+      "digest": "df249548a2c2c07de88fb92a4523007056bc7d8484a8b46311571f13caecdbf8",
+      "mime": "text/plain",
+      "text": "Meter WM1024 reading 4580 nahi, 4850 hai.",
+      "fields": {
+        "meter_id": "WM1024",
+        "current_reading": 4850
+      },
+      "normalized": "meter wm 1024 reading 4580 nahi , 4850 hai .",
+      "latency": 0.3,
+      "replaces": "1f3a86ba2d9b462e",
+      "observations": [
+        {
+          "id": "99cb173144894381",
+          "inspection": "WO-1024",
+          "evidence": "f90d1109a5d14309",
+          "field": "meter_id",
+          "value": "WM1024",
+          "method": "Drishti AI",
+          "version": "rules-1",
+          "time": "2026-12-30T04:21:20.726623+00:00",
+          "confidence": "Worker entry",
+          "confirmed": true,
+          "pages": []
+        },
+        {
+          "id": "3022e6c3f17340b9",
+          "inspection": "WO-1024",
+          "evidence": "f90d1109a5d14309",
+          "field": "current_reading",
+          "value": 4850,
+          "method": "Drishti AI",
+          "version": "rules-1",
+          "time": "2026-12-30T04:21:20.726623+00:00",
+          "confidence": "Worker entry",
+          "confirmed": true,
+          "pages": []
+        }
+      ]
+    },
+    {
+      "id": "c8be175290f64c63",
+      "time": "2026-12-30T04:21:20.874897+00:00",
+      "name": "order.pdf",
+      "kind": "document",
+      "confirmed": true,
+      "boxes": [],
+      "cost": 0,
+      "provider": "PyMuPDF",
+      "model": "2.3",
+      "confidence": "Unknown",
+      "error": "",
+      "digest": "be8188fa8dabe354ef894844d3dfe2f9a7585f8348aeeb1e12d4985d4df5dfd2",
+      "mime": "application/pdf",
+      "pages": [
+        {
+          "page": 1,
+          "text": "Drishti AI   /   Fictional work order\nWork order ID: WO-1024\nAssigned task: Water meter verification\nMeter ID: WM1024\nPrevious reading: 4450\nRequired evidence: Meter ID and display photo\nInstructions: Compare notes with the meter display.\n",
+          "fields": {
+            "meter_id": "WM1024",
+            "work_order_id": "WO-1024",
+            "previous_reading": 4450,
+            "assigned_task": "Water meter verification",
+            "instructions": "Compare notes with the meter display.",
+            "required_evidence": "Meter ID and display photo"
+          }
+        }
+      ],
+      "file": "c9ceecd8df784752",
+      "text": "Drishti AI   /   Fictional work order\nWork order ID: WO-1024\nAssigned task: Water meter verification\nMeter ID: WM1024\nPrevious reading: 4450\nRequired evidence: Meter ID and display photo\nInstructions: Compare notes with the meter display.\n",
+      "fields": {
+        "meter_id": "WM1024",
+        "work_order_id": "WO-1024",
+        "previous_reading": 4450,
+        "assigned_task": "Water meter verification",
+        "instructions": "Compare notes with the meter display.",
+        "required_evidence": "Meter ID and display photo"
+      },
+      "normalized": "drishti ai / fictional work order work order id : wo - 1024 assigned task : water meter verification meter id : wm 1024 previous reading : 4450 required evidence : meter id and display photo instructions : compare notes with the meter display .",
+      "latency": 30.7,
+      "observations": [
+        {
+          "id": "90a281652a4e4103",
+          "inspection": "WO-1024",
+          "evidence": "c8be175290f64c63",
+          "field": "meter_id",
+          "value": "WM1024",
+          "method": "PyMuPDF",
+          "version": "2.3",
+          "time": "2026-12-30T04:21:20.874897+00:00",
+          "confidence": "Unknown",
+          "confirmed": true,
+          "pages": [
+            1
+          ]
+        },
+        {
+          "id": "151860e474a24e2d",
+          "inspection": "WO-1024",
+          "evidence": "c8be175290f64c63",
+          "field": "work_order_id",
+          "value": "WO-1024",
+          "method": "PyMuPDF",
+          "version": "2.3",
+          "time": "2026-12-30T04:21:20.874897+00:00",
+          "confidence": "Unknown",
+          "confirmed": true,
+          "pages": [
+            1
+          ]
+        },
+        {
+          "id": "af23720c1ec240d3",
+          "inspection": "WO-1024",
+          "evidence": "c8be175290f64c63",
+          "field": "previous_reading",
+          "value": 4450,
+          "method": "PyMuPDF",
+          "version": "2.3",
+          "time": "2026-12-30T04:21:20.874897+00:00",
+          "confidence": "Unknown",
+          "confirmed": true,
+          "pages": [
+            1
+          ]
+        },
+        {
+          "id": "43a2899694f34154",
+          "inspection": "WO-1024",
+          "evidence": "c8be175290f64c63",
+          "field": "assigned_task",
+          "value": "Water meter verification",
+          "method": "PyMuPDF",
+          "version": "2.3",
+          "time": "2026-12-30T04:21:20.874897+00:00",
+          "confidence": "Unknown",
+          "confirmed": true,
+          "pages": [
+            1
+          ]
+        },
+        {
+          "id": "c9b0946861914cb7",
+          "inspection": "WO-1024",
+          "evidence": "c8be175290f64c63",
+          "field": "instructions",
+          "value": "Compare notes with the meter display.",
+          "method": "PyMuPDF",
+          "version": "2.3",
+          "time": "2026-12-30T04:21:20.874897+00:00",
+          "confidence": "Unknown",
+          "confirmed": true,
+          "pages": [
+            1
+          ]
+        },
+        {
+          "id": "75a8f761fbf54866",
+          "inspection": "WO-1024",
+          "evidence": "c8be175290f64c63",
+          "field": "required_evidence",
+          "value": "Meter ID and display photo",
+          "method": "PyMuPDF",
+          "version": "2.3",
+          "time": "2026-12-30T04:21:20.874897+00:00",
+          "confidence": "Unknown",
+          "confirmed": true,
+          "pages": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "12cc20b7522d4fb0",
+      "field": "current_reading",
+      "refs": [
+        {
+          "source": "note",
+          "id": "1f3a86ba2d9b462e",
+          "value": 4580
+        },
+        {
+          "source": "image",
+          "id": "1d7d8e6b9eaf4d62",
+          "value": 4850
+        }
+      ],
+      "time": "2026-12-30T04:21:19.318988+00:00",
+      "rule": "agreement",
+      "severity": "Blocking",
+      "status": "resolved",
+      "history": [
+        {
+          "time": "2026-12-30T04:21:20.727017+00:00",
+          "actor": "worker",
+          "updated": [
+            {
+              "source": "image",
+              "id": "1d7d8e6b9eaf4d62",
+              "value": 4850
+            },
+            {
+              "source": "note",
+              "id": "f90d1109a5d14309",
+              "value": 4850
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "comments": [],
+  "escalations": [],
+  "state": "READY_FOR_REVIEW",
+  "sent": false,
+  "disclaimer": "For expert review only. OCR and speech may be incorrect. This dossier does not certify professional conclusions.",
+  "checklist": [
+    {
+      "label": "Record the meter ID",
+      "done": true
+    },
+    {
+      "label": "Record the current reading",
+      "done": true
+    },
+    {
+      "label": "Photograph the identifier",
+      "done": true
+    },
+    {
+      "label": "Photograph the display",
+      "done": true
+    }
+  ],
+  "valid": true,
+  "issues": [],
+  "missing": [],
+  "checks": [
+    {
+      "id": "source-1d7d8e6b9eaf4d62",
+      "description": "conflict.png",
+      "inputs": {
+        "focus": 1629.2,
+        "brightness": 208.8,
+        "contrast": 75.6,
+        "width": 1080,
+        "height": 640,
+        "warnings": []
+      },
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "source-f90d1109a5d14309",
+      "description": "Field note",
+      "inputs": {},
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "source-c8be175290f64c63",
+      "description": "order.pdf",
+      "inputs": {},
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "agreement",
+      "description": "Sources agree",
+      "inputs": [],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "C1",
+      "description": "Record the meter ID",
+      "inputs": [
+        "f90d1109a5d14309"
+      ],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "C2",
+      "description": "Record the current reading",
+      "inputs": [
+        "f90d1109a5d14309"
+      ],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "C3",
+      "description": "Photograph the identifier",
+      "inputs": [
+        "1d7d8e6b9eaf4d62"
+      ],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "C4",
+      "description": "Photograph the display",
+      "inputs": [
+        "1d7d8e6b9eaf4d62"
+      ],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "required-meter_id",
+      "description": "meter_id",
+      "inputs": [
+        {
+          "source": "order",
+          "id": "WO-1024",
+          "value": "WM1024"
+        },
+        {
+          "source": "image",
+          "id": "1d7d8e6b9eaf4d62",
+          "value": "WM1024"
+        },
+        {
+          "source": "note",
+          "id": "f90d1109a5d14309",
+          "value": "WM1024"
+        },
+        {
+          "source": "document",
+          "id": "c8be175290f64c63",
+          "value": "WM1024"
+        }
+      ],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "required-current_reading",
+      "description": "current_reading",
+      "inputs": [
+        {
+          "source": "image",
+          "id": "1d7d8e6b9eaf4d62",
+          "value": 4850
+        },
+        {
+          "source": "note",
+          "id": "f90d1109a5d14309",
+          "value": 4850
+        }
+      ],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "required-previous_reading",
+      "description": "previous_reading",
+      "inputs": [
+        {
+          "source": "order",
+          "id": "WO-1024",
+          "value": 4450
+        },
+        {
+          "source": "document",
+          "id": "c8be175290f64c63",
+          "value": 4450
+        }
+      ],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    },
+    {
+      "id": "R001",
+      "description": "Current reading must be at least the previous reading",
+      "inputs": [
+        4850,
+        4450
+      ],
+      "result": true,
+      "explanation": "Requirement met",
+      "next": "Continue"
+    }
+  ],
+  "values": {
+    "meter_id": "WM1024",
+    "previous_reading": 4450,
+    "work_order_id": "WO-1024",
+    "current_reading": 4850,
+    "assigned_task": "Water meter verification",
+    "instructions": "Compare notes with the meter display.",
+    "required_evidence": "Meter ID and display photo"
+  },
+  "facts": {
+    "meter_id": [
+      {
+        "source": "order",
+        "id": "WO-1024",
+        "value": "WM1024"
+      },
+      {
+        "source": "image",
+        "id": "1d7d8e6b9eaf4d62",
+        "value": "WM1024"
+      },
+      {
+        "source": "note",
+        "id": "f90d1109a5d14309",
+        "value": "WM1024"
+      },
+      {
+        "source": "document",
+        "id": "c8be175290f64c63",
+        "value": "WM1024"
+      }
+    ],
+    "previous_reading": [
+      {
+        "source": "order",
+        "id": "WO-1024",
+        "value": 4450
+      },
+      {
+        "source": "document",
+        "id": "c8be175290f64c63",
+        "value": 4450
+      }
+    ],
+    "work_order_id": [
+      {
+        "source": "order",
+        "id": "WO-1024",
+        "value": "WO-1024"
+      },
+      {
+        "source": "document",
+        "id": "c8be175290f64c63",
+        "value": "WO-1024"
+      }
+    ],
+    "current_reading": [
+      {
+        "source": "image",
+        "id": "1d7d8e6b9eaf4d62",
+        "value": 4850
+      },
+      {
+        "source": "note",
+        "id": "f90d1109a5d14309",
+        "value": 4850
+      }
+    ],
+    "assigned_task": [
+      {
+        "source": "document",
+        "id": "c8be175290f64c63",
+        "value": "Water meter verification"
+      }
+    ],
+    "instructions": [
+      {
+        "source": "document",
+        "id": "c8be175290f64c63",
+        "value": "Compare notes with the meter display."
+      }
+    ],
+    "required_evidence": [
+      {
+        "source": "document",
+        "id": "c8be175290f64c63",
+        "value": "Meter ID and display photo"
+      }
+    ]
+  },
+  "calculations": {
+    "Consumption": "400 m³"
+  },
+  "prompt": "All checks passed. Preview the dossier and submit for expert review.",
+  "prompt_hi": "All checks passed. Preview the dossier and submit for expert review.",
+  "generated": "2026-12-30T04:21:22.390852+00:00"
+}

@@ -1,0 +1,12 @@
+case,split,image,baseline_ready,expected_ready,ready,expected_conflict,conflict,missing_correct,number_correct,id_correct,ocr_exact,baseline_ocr,ms
+1,dev,clear,False,True,True,False,False,True,True,True,True,True,1116.3
+2,dev,conflict,True,False,False,True,True,True,True,True,True,True,1782.7
+3,dev,mismatch,True,False,False,True,True,True,True,True,True,True,1336.4
+4,dev,blur,False,False,False,False,False,True,True,True,False,False,57.3
+5,dev,,False,False,False,False,False,True,True,True,,,
+6,dev,conflict,True,True,True,False,False,True,True,True,True,True,1269.7
+7,holdout,orchard,True,True,True,False,False,True,True,True,True,True,1585.5
+8,holdout,delta,True,False,False,True,True,True,True,True,True,True,1945.1
+9,holdout,civic,True,False,False,False,False,True,True,True,True,True,1265.7
+10,holdout,west,False,True,True,False,False,True,True,True,True,True,1166.3
+11,holdout,,False,False,False,False,False,True,True,True,,,

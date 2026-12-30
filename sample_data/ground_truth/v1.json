@@ -1,0 +1,18 @@
+{
+ "version":1,
+ "audio":{"note.wav":"Meter number W M one zero two four. Current reading four five eight zero.","noisy.wav":"Meter number W M one zero two four. Current reading four five eight zero."},
+ "fields":["split","image","order","display_id","display","previous","text","note_value","ready","conflict","missing"],
+ "cases":[
+ ["dev","clear","WM1024","WM1024",4580,4450,"Meter number WM ek zero do chaar hai aur reading four five eight zero hai.",4580,true,false,false],
+ ["dev","conflict","WM1024","WM1024",4850,4450,"WM1024 reading 4580",4580,false,true,false],
+ ["dev","mismatch","WM1024","WM1029",4580,4450,"WM1024 reading 4580",4580,false,true,false],
+ ["dev","blur","WM1024","WM1024",4580,4450,"WM1024 reading 4580",4580,false,false,true],
+ ["dev",null,"WM1024",null,null,4450,"WM1024 reading 4580",4580,false,false,true],
+ ["dev","conflict","WM1024","WM1024",4850,4450,"WM1024 reading 4580 nahi, 4850 hai.",4850,true,false,false],
+ ["holdout","orchard","WM7835","WM7835",6287,6257,"WM सात आठ तीन पाँच रीडिंग ६२८७ है",6287,true,false,false],
+ ["holdout","delta","WM2546","WM2546",7812,7664,"WM2546 reading seven one eight two",7182,false,true,false],
+ ["holdout","civic","WM5193","WM5193",3419,3490,"Meter WM5193 reading 3419",3419,false,false,false],
+ ["holdout","west","WM9458","WM9458",8631,8529,"WM nine four five eight reading eight six three one",8631,true,false,false],
+ ["holdout",null,"WM9216",null,null,450,"WM9216 reading 635",635,false,false,true]
+ ]
+}
