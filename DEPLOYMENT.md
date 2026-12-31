@@ -1,5 +1,13 @@
 # Deploy Drishti AI
 
+## Vercel frontend
+
+Import the GitHub repository with production branch `main`. Leave Root Directory at the repository root or select `frontend`. Each directory has its own `vercel.json` that installs dependencies from the frontend lockfile, runs the production build and publishes only the generated Vite output. Leave dashboard command overrides disabled. The app uses hash routing.
+
+After changing project settings, create a new deployment from the latest commit on `main`. Open the production domain after the new build is Ready. The home page should reference compiled JavaScript under `/assets/`. An older deployment URL stays tied to its original build.
+
+This configuration publishes the UI only. For live inspections, host the FastAPI service separately and proxy `/api/:path*` to its HTTPS origin at `/api/:path*` on the same frontend domain. Check that `/api/v1/system/status` returns JSON before testing sign-in. Keep secrets on the API service.
+
 ## Local and Windows 11
 
 The simplest Windows workflow uses Docker Desktop with Linux containers and the WSL 2 engine. Install Git and Docker Desktop, open PowerShell in the checkout and run
