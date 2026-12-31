@@ -6,7 +6,7 @@ Import the GitHub repository with production branch `main`. Leave Root Directory
 
 After changing project settings, create a new deployment from the latest commit on `main`. Open the production domain after the new build is Ready. The home page should reference compiled JavaScript under `/assets/`. An older deployment URL stays tied to its original build.
 
-This configuration publishes the UI only. For live inspections, host the FastAPI service separately and proxy `/api/:path*` to its HTTPS origin at `/api/:path*` on the same frontend domain. Check that `/api/v1/system/status` returns JSON before testing sign-in. Keep secrets on the API service.
+Both Vercel configurations proxy `/api/*` and `/health` to the shared Drishti AI demo on Render. Use fictional samples only. Demo data is shared and may be lost on restart. Before deploying a fork or a private instance, change both destinations in both files to your own backend. Check that `/health` and `/api/v1/system/status` return JSON through the Vercel domain. Keep secrets on the API service.
 
 ## Local and Windows 11
 
